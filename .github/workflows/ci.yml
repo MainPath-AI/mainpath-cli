@@ -12,7 +12,7 @@ permissions:
 jobs:
   verify:
     if: github.ref_type != 'tag'
-    uses: doppelt-digital/app-project-github-actions/.github/workflows/package.yml@5e2a2570c78d4d5d817ffdc97e5d9b379f6f3dbe
+    uses: doppelt-digital/app-project-github-actions/.github/workflows/package.yml@89388125bb5d917de3256713824b00847a6f37e5
     with:
       stack: go
       go_command: ./cmd/ap
@@ -20,7 +20,7 @@ jobs:
     if: github.event_name == 'push' && github.ref_type == 'tag'
     permissions:
       contents: write
-    uses: doppelt-digital/app-project-github-actions/.github/workflows/package.yml@5e2a2570c78d4d5d817ffdc97e5d9b379f6f3dbe
+    uses: doppelt-digital/app-project-github-actions/.github/workflows/package.yml@89388125bb5d917de3256713824b00847a6f37e5
     with:
       stack: go
       go_command: ./cmd/ap
