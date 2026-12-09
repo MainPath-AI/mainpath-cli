@@ -1,0 +1,11 @@
+{
+  "mcpServers": {
+    "mainpath": {
+      "command": "mp",
+      "args": [
+        "mcp",
+        "serve"
+      ]
+    }
+  }
+}

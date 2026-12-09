@@ -1,0 +1,13 @@
+{
+  "name": "mainpath",
+  "owner": {
+    "name": "MainPath"
+  },
+  "plugins": [
+    {
+      "name": "mainpath",
+      "source": "./",
+      "description": "Use MainPath projects and development tools from your editor."
+    }
+  ]
+}

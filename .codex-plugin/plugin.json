@@ -1,0 +1,25 @@
+{
+  "name": "mainpath",
+  "version": "1.1.0",
+  "description": "Use MainPath projects and development tools from your editor.",
+  "author": {
+    "name": "MainPath",
+    "url": "https://www.mainpath.ai"
+  },
+  "homepage": "https://www.mainpath.ai",
+  "skills": "./internal/agentinstall/plugin/skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "MainPath",
+    "shortDescription": "MainPath projects in Codex",
+    "longDescription": "Use the locally installed MainPath CLI to inspect and manage projects you can access.",
+    "developerName": "MainPath",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read projects",
+      "Manage projects and deployments"
+    ],
+    "composerIcon": "./assets/mainpath-icon.png",
+    "logo": "./assets/mainpath-icon.png"
+  }
+}

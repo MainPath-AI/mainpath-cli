@@ -1,0 +1,53 @@
+settings:
+  content:
+    merge: true
+  platform:
+    version: 3
+    assetMetadata: .application-platform/asset-metadata.json
+media:
+  - name: team
+    label: Team
+    input: static/img/shared/team
+    output: /img/shared/team
+    extensions: [png]
+components:
+  block-hero-parallax:
+    type: object
+    label: Hero Parallax
+    options:
+      platform:
+        blockMeta:
+          type: hero
+          template: parallax
+          title: Hero Parallax
+          description: Hero mit Parallax
+          icon: landscape
+content:
+  - name: pages
+    label: Seiten
+    type: group
+    items:
+      - name: startseite
+        label: Startseite
+        type: file
+        path: data/index.yaml
+        format: yaml
+        fields:
+          - name: title
+            type: object
+            fields:
+              - name: subtitle
+                label: Untertitel
+                type: text
+      - name: startseite_blocks
+        label: Layout
+        type: file
+        path: data/feature_pages/index.yaml
+        format: yaml
+        options:
+          platform:
+            editorMode: blocks
+        fields:
+          - name: blocks
+            type: block
+            list: true

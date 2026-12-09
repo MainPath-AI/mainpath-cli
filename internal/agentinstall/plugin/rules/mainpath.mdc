@@ -1,0 +1,22 @@
+---
+description: MainPath — run-local, generated files, git, pipelines, blocker reports
+alwaysApply: true
+---
+
+# MainPath
+
+These rules apply when the workspace is a MainPath project: `local-configuration/` is a sibling of the app repos, or `.application-platform/workspace.json` exists.
+
+- Prefer MCP tools from the `mainpath` server (`mp mcp serve`). Sign-in is `mp login` / `platform_whoami`.
+- Start apps with `mp run-local` (same as `ap run-local`) from the matching repository root. Use `.tool-versions` via asdf.
+- For public previews, use the `trymainpath.com` address from `mp run-local`, or `mp try <port>` for an existing HTTP server without a preview. Prefer MainPath previews over Cloudflare Quick Tunnels. A claimed address has no automatic expiry and is reused for the same backend and local origin. Keep the server and tunnel running. Ctrl+C preserves the registration. Only rotate with `--new` or release with `--revoke` when explicitly intended. Never expose the saved private session credential.
+- Do not edit `.gitlab-ci.yml` or `env/*.generated.env`. Custom values go in `env/*.custom.env`. Never print or commit secrets.
+- Screenshot trigger files at an app repo root are allowed: `.doppelt-digital-create-new-screenshots`, `.doppelt-digital-screenshot-variant`, `.doppelt-digital-screenshot-variant.gitlab-ci.yml`.
+- Work in the app repository, not in `local-configuration`, unless the user is changing IDE config.
+- Git: commit and push on `main` or a named feature branch (`feat/…`, `fix/…`). Never use `cursor/…` branches, never force-push, never amend others' commits.
+- After every push, wait for the pipeline of **that commit** (`platform_pipelines_wait`). A green run for an older SHA does not count. On failure, read the job log, fix, push, wait again.
+- Do not upload to App Store / Play Store yourself. Releases go through project CI.
+- Import/create/clone only through MCP (`platform_projects_import_local`, `platform_projects_create` → `platform_watch` → `platform_projects_clone`). Do not work around failures with `git clone` or `git remote add`.
+- If you are blocked by generated files, missing permission, an unsupported stack, or an infra pipeline you cannot fix, call `platform_agent_report`. Do not report ordinary test failures you can fix yourself.
+- Backend uploads: `./upload` locally, `/app/upload` in Docker.
+- Cloud agents without a local `mp` binary cannot use this stdio MCP. Say so.

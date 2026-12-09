@@ -1,0 +1,28 @@
+name: MainPath Package
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    if: github.ref_type != 'tag'
+    uses: doppelt-digital/app-project-github-actions/.github/workflows/package.yml@5e2a2570c78d4d5d817ffdc97e5d9b379f6f3dbe
+    with:
+      stack: go
+      go_command: ./cmd/ap
+  release:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    permissions:
+      contents: write
+    uses: doppelt-digital/app-project-github-actions/.github/workflows/package.yml@5e2a2570c78d4d5d817ffdc97e5d9b379f6f3dbe
+    with:
+      stack: go
+      go_command: ./cmd/ap
+      publish_release: true
+      cli_update_manifest: true

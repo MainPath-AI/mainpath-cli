@@ -1,0 +1,12 @@
+{
+  "name": "mainpath",
+  "displayName": "MainPath",
+  "version": "1.1.0",
+  "description": "Use MainPath projects and development tools from your editor.",
+  "author": {
+    "name": "MainPath",
+    "url": "https://www.mainpath.ai"
+  },
+  "homepage": "https://www.mainpath.ai",
+  "skills": "./internal/agentinstall/plugin/skills/"
+}
