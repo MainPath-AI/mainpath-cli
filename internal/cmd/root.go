@@ -79,6 +79,7 @@ func NewRootCmd(version, build string) *cobra.Command {
 	root.AddCommand(newRemoteDevCmd())
 	root.AddCommand(newTryCmd())
 	root.AddCommand(newPipelinesCmd())
+	root.AddCommand(newProjectLogsCmd())
 	return root
 }
 

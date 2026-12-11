@@ -37,6 +37,7 @@ func newPlatformProjectsCmd() *cobra.Command {
 	cmd.AddCommand(newPlatformProjectsDemoJSONCmd())
 	cmd.AddCommand(newPlatformProjectsImportAndroidKeystoreCmd())
 	cmd.AddCommand(newPlatformProjectsLoadTestsCmd())
+	cmd.AddCommand(newProjectLogsCmd())
 	cmd.AddCommand(newPlatformProjectsExportEmailCmd())
 	return cmd
 }

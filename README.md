@@ -209,6 +209,13 @@ See [MainPath in AI tools](docs/ai-integrations.md) for desktop plugins and brow
 
 Do not use a bare `mp` or `ap` without a path — GUI editors often have no PATH. After install, Cursor can call tools such as `platform_projects_create`, `platform_projects_clone`, `platform_projects_demo_json`, `platform_projects_export_email`, `platform_watch`, `platform_pipelines_wait`, `platform_agent_report`, `platform_organizations_*`, `platform_servers_*`, and `platform_tunnels_*`. Run `mp login` before using MCP tools.
 
+For application logs, run `mp logs <project>` for the latest Dev entries, or use
+`mp logs <project> -e prod -q '{service_name=~".+"} |= "error"'` and pass
+`--json` for structured output. `mp logs environments <project>` lists the
+environments your account can read. The MCP tools
+`platform_projects_logs_environments` and `platform_projects_logs_search`
+use the same project access rules.
+
 For system-admin MCP tools, use [`ap-admin`](../ap-admin) with `ap-admin mcp serve` (`admin_*` tools).
 
 Context can also be provided via environment variables: `AP_BACKEND_URL`, `AP_ORG_SLUG`, `AP_ORG_ID`.
