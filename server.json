@@ -1,0 +1,14 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.mainpath-ai/mainpath",
+  "title": "MainPath",
+  "description": "List accessible MainPath projects and read their recorded setup status.",
+  "version": "1.0.0",
+  "websiteUrl": "https://www.mainpath.ai",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.mainpath.ai/mcp"
+    }
+  ]
+}

@@ -17,6 +17,23 @@ workflow and marketplace files can be reviewed and tested in a private checkout.
 - [OpenAI repository marketplace](https://developers.openai.com/plugins/build/plugins)
 - [Cursor publisher terms](https://cursor.com/marketplace-publisher-terms)
 
+## MCP Registry and VS Code
+
+The root `server.json` describes the production HTTPS connector. It ships no
+local executable, OAuth secrets or customer data. Verify the MainPath-AI GitHub
+namespace before publishing it with the official MCP Registry publisher.
+
+Use the VS Code install URL while the listing is under review. It opens the
+remote MCP configuration for inspection, installation and sign-in:
+
+[Open MainPath in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522mainpath%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.mainpath.ai%252Fmcp%2522%257D)
+
+Test sign-in, project listing, setup status and revocation with a review
+organization before linking the registry entry from the MainPath dashboard.
+
+- [Registry publisher guide](https://github.com/modelcontextprotocol/registry/blob/main/docs/modelcontextprotocol-io/quickstart.mdx)
+- [VS Code install links](https://code.visualstudio.com/api/extension-guides/ai/mcp#create-an-mcp-installation-or-lookup-url)
+
 ## Claude directory
 
 Use the developer portal to submit the HTTPS remote MCP endpoint. Install it
@@ -49,6 +66,9 @@ python3 plugins/hosted/build_openai_submission.py \
   --demo-recording-url "$MAINPATH_REVIEW_RECORDING_URL" \
   out/mainpath-openai.zip
 ```
+
+The optional `--draft` flag allows an initial upload before the demo recording is
+ready. A recording and reviewer credentials are required for review.
 
 Create the output directory first. The ZIP uses OpenAI's supported Codex
 manifest layout. It declares the protected remote MCP transport and MainPath's OAuth endpoints with dynamic client registration and

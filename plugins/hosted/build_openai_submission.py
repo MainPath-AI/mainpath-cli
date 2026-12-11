@@ -121,7 +121,11 @@ def package(args):
             "onboardingSkill": "./skills/mainpath-projects/SKILL.md",
             "review": {
                 "test_cases": cases(args.review_project),
-                "demo_recording_url": args.demo_recording_url,
+                "commerce": False,
+                **({"demo_recording_url": args.demo_recording_url} if args.demo_recording_url else {}),
+            },
+            "publication": {
+                "release_notes": "First release with project listing and setup status.",
             },
         }},
     }
@@ -156,9 +160,12 @@ def main():
     parser.add_argument("--privacy-url", required=True, type=https_url)
     parser.add_argument("--terms-url", required=True, type=https_url)
     parser.add_argument("--review-project", required=True, type=review_project)
-    parser.add_argument("--demo-recording-url", required=True, type=https_url)
+    parser.add_argument("--demo-recording-url", type=https_url)
+    parser.add_argument("--draft", action="store_true", help="Allow a draft without the reviewer walkthrough.")
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
+    if args.demo_recording_url is None and not args.draft:
+        parser.error("--demo-recording-url is required unless you are building a draft")
     try:
         package(args)
     except OSError as error:
