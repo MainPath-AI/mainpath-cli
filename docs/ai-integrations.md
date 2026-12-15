@@ -14,8 +14,8 @@ uses your CLI session and account permissions.
 
 | Client | Install the development plugin |
 |---|---|
-| Codex | Run `codex plugin marketplace add MainPath-AI/mainpath-cli`, then `codex plugin add mainpath-dev@mainpath`. |
-| Claude Code | Run `claude plugin marketplace add MainPath-AI/mainpath-cli`, then `claude plugin install mainpath-dev@mainpath --scope user`. |
+| Codex | Run `codex plugin marketplace add https://github.com/MainPath-AI/mainpath-cli.git`, then `codex plugin add mainpath-dev@mainpath`. |
+| Claude Code | Run `claude plugin marketplace add https://github.com/MainPath-AI/mainpath-cli.git`, then `claude plugin install mainpath-dev@mainpath --scope user`. |
 
 Sign in and register the local MCP. Restart the client after setup.
 
@@ -73,12 +73,12 @@ MainPath project?”
 Install the hosted MCP and its project skill together.
 
 ```bash
-codex plugin marketplace add MainPath-AI/mainpath-cli
+codex plugin marketplace add https://github.com/MainPath-AI/mainpath-cli.git
 codex plugin add mainpath@mainpath
 ```
 
 ```bash
-claude plugin marketplace add MainPath-AI/mainpath-cli
+claude plugin marketplace add https://github.com/MainPath-AI/mainpath-cli.git
 claude plugin install mainpath@mainpath --scope user
 ```
 

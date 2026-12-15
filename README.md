@@ -53,7 +53,7 @@ mp cli-update check
 mp cli-update update-now
 ```
 
-`ap` checks for updates in the background at most once per hour. Disable with `AP_CLI_DISABLE_AUTO_UPDATE=1`.
+`mp` checks for updates in the background at most once per hour. Disable with `AP_CLI_DISABLE_AUTO_UPDATE=1`.
 
 ## Commands
 
