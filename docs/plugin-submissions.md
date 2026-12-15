@@ -13,9 +13,8 @@ local MCP. The installer records the absolute executable path. The local
 workflow includes project creation, import, clone, local startup, logs, and
 pipeline diagnosis.
 
-Cursor's public Marketplace requires a submission based on a public repository.
-Confirm the publication license before sharing the repository. The CLI's release
-workflow and marketplace files can be reviewed and tested in a private checkout.
+Cursor's public Marketplace accepts submissions based on the public source
+repository. MainPath CLI and its plugins are available under the MIT license.
 
 - [Claude Code marketplace](https://code.claude.com/docs/en/plugins/create-marketplace)
 - [OpenAI repository marketplace](https://developers.openai.com/plugins/build/plugins)
@@ -24,8 +23,9 @@ workflow and marketplace files can be reviewed and tested in a private checkout.
 ## MCP Registry and VS Code
 
 The root `server.json` describes the production HTTPS connector. It ships no
-local executable, OAuth secrets or customer data. Verify the MainPath-AI GitHub
-namespace before publishing it with the official MCP Registry publisher.
+local executable, OAuth secrets or customer data. After updating its version,
+run the **Publish MainPath to the MCP Registry** GitHub Actions workflow on
+`main`. It authenticates to the Registry with GitHub Actions OIDC.
 
 Use the VS Code install URL while the listing is under review. It opens the
 remote MCP configuration for inspection, installation and sign-in:

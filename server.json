@@ -10,5 +10,9 @@
       "type": "streamable-http",
       "url": "https://api.mainpath.ai/mcp"
     }
-  ]
+  ],
+  "repository": {
+    "url": "https://github.com/MainPath-AI/mainpath-cli",
+    "source": "github"
+  }
 }
