@@ -9,11 +9,11 @@ MCP tools talk to MainPath through the local CLI. On macOS and Linux the command
 
 ## Checklist
 
-1. Check that the CLI is on PATH (`mainpath --version` on Windows, `mp --version` on macOS and Linux). If it is missing, send the user to https://www.mainpath.ai/setup-app/ and stop until they have installed it.
+1. Check that the CLI is on PATH (`mainpath --version` on Windows, `mp --version` on macOS and Linux). If it is missing, use the platform instructions on https://www.mainpath.ai/downloads/ to install it, then check the version again.
 2. Run `mainpath agent install` on Windows, otherwise `mp agent install`, so skills, rules, and user-level MCP are in place. The CLI writes the absolute path of the binary into Cursor/Claude/Codex MCP config.
 3. If MCP tools fail with `not logged in` or `session expired`, run `mainpath login` on Windows or `mp login` elsewhere in the terminal (interactive browser OIDC). Do not invent tokens.
 4. Confirm with `mainpath whoami` or `mp whoami`, or MCP `platform_whoami`.
-5. If the MCP server `mainpath` is still missing, reload the editor after the agent install.
+5. Reload the editor after installing MCP. The local server can appear as `mainpath-local` in Codex or `mainpath` in other clients. If it is unavailable after reload, use the native MCP commands in [the MainPath integration guide](https://github.com/MainPath-AI/mainpath-cli/blob/main/docs/ai-integrations.md#full-development-tools).
 6. Cloud agents without a local CLI binary cannot use this stdio MCP. Say so.
 
 ## After login

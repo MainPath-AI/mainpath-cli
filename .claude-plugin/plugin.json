@@ -1,12 +1,14 @@
 {
   "name": "mainpath",
-  "version": "1.1.0",
-  "description": "Use MainPath projects and development tools from your editor.",
+  "version": "1.2.0",
+  "description": "List your MainPath projects and read their recorded setup status.",
   "author": {
     "name": "MainPath",
     "url": "https://www.mainpath.ai"
   },
   "homepage": "https://www.mainpath.ai",
-  "skills": "./internal/agentinstall/plugin/skills/",
-  "mcpServers": "./.mcp.json"
+  "skills": "./plugins/hosted/skills/",
+  "mcpServers": "./.mcp.json",
+  "icon": "./assets/mainpath-icon.png",
+  "privacyPolicyUrl": "https://www.mainpath.ai/en/privacy/"
 }

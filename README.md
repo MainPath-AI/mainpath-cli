@@ -10,11 +10,31 @@ See [MainPath in AI tools](docs/ai-integrations.md) for the MCP setup.
 
 ## Installation
 
-Install the CLI from the [MainPath downloads page](https://www.mainpath.ai/downloads/)
-and open a new terminal. On macOS and Linux, run `mp --version`. On Windows,
-run `mainpath --version` in PowerShell.
+Download the CLI from [GitHub Releases](https://github.com/MainPath-AI/mainpath-cli/releases/latest)
+or install it with the MainPath installer using the GitHub release manifest.
 
-To build from this checkout:
+On macOS and Linux:
+
+```bash
+curl -fsSL https://www.mainpath.ai/install.sh | AP_MANIFEST_URL=https://github.com/MainPath-AI/mainpath-cli/releases/latest/download/ap-cli-version.json sh
+mp --version
+```
+
+On Windows in PowerShell:
+
+```powershell
+$previousManifest = $env:AP_MANIFEST_URL
+try {
+  $env:AP_MANIFEST_URL = 'https://github.com/MainPath-AI/mainpath-cli/releases/latest/download/ap-cli-version.json'
+  irm https://www.mainpath.ai/install.ps1 | iex
+} finally {
+  $env:AP_MANIFEST_URL = $previousManifest
+}
+mainpath --version
+```
+
+The [MainPath downloads page](https://www.mainpath.ai/downloads/) also offers the
+MainPath Toolbox. To build the CLI from this checkout:
 
 ```bash
 go build -o mp ./cmd/ap
@@ -196,6 +216,23 @@ Polling defaults match the web UI: **every 5 seconds**, timeout **30 minutes** (
 ### AI integrations
 
 See [MainPath in AI tools](docs/ai-integrations.md) for desktop plugins and browser connectors.
+
+Install MainPath Development for the full CLI-backed workflow:
+
+```bash
+codex plugin marketplace add MainPath-AI/mainpath-cli
+codex plugin add mainpath-dev@mainpath
+```
+
+In Claude Code:
+
+```text
+/plugin install mainpath-dev --marketplace MainPath-AI/mainpath-cli
+/plugin install mainpath --marketplace MainPath-AI/mainpath-cli
+```
+
+Choose `mainpath-dev` for local development and `mainpath` for hosted project
+lookups. For local setup and login, see [Full development tools](docs/ai-integrations.md#full-development-tools).
 
 ### Cursor MCP
 

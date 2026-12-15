@@ -1,0 +1,27 @@
+{
+  "name": "mainpath-dev",
+  "version": "1.2.0",
+  "description": "Develop on MainPath with your CLI: create, import and clone projects, run apps locally, and diagnose logs and pipelines.",
+  "author": {
+    "name": "MainPath",
+    "url": "https://www.mainpath.ai"
+  },
+  "homepage": "https://www.mainpath.ai",
+  "license": "MIT",
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "MainPath Development",
+    "shortDescription": "Develop with the local MainPath CLI",
+    "longDescription": "Develop on MainPath with your CLI: create, import and clone projects, run apps locally, and diagnose logs and pipelines.",
+    "developerName": "MainPath",
+    "category": "Developer Tools",
+    "websiteURL": "https://www.mainpath.ai",
+    "capabilities": [
+      "Manage projects",
+      "Run apps locally",
+      "Read logs and pipelines"
+    ],
+    "composerIcon": "./assets/mainpath-icon.png",
+    "logo": "./assets/mainpath-icon.png"
+  }
+}

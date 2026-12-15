@@ -1,8 +1,7 @@
 {
   "mcpServers": {
     "mainpath": {
-      "command": "mp",
-      "args": ["mcp", "serve"]
+      "url": "https://api.mainpath.ai/mcp"
     }
   }
 }

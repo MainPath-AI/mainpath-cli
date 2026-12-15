@@ -145,7 +145,7 @@ def package(args):
         }},
     }
     icon = (ROOT / "assets/mainpath-icon.png").read_bytes()
-    skill = Path(__file__).with_name("mainpath-projects.md").read_bytes()
+    skill = (Path(__file__).parent / "skills/mainpath-projects/SKILL.md").read_bytes()
     with ZipFile(args.output, "x", ZIP_DEFLATED) as archive:
         archive.writestr(".codex-plugin/plugin.json", json.dumps(manifest, indent=2) + "\n")
         archive.writestr(".mcp.json", json.dumps(mcp, indent=2) + "\n")

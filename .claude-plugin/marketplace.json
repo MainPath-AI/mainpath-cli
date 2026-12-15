@@ -5,9 +5,17 @@
   },
   "plugins": [
     {
+      "name": "mainpath-dev",
+      "source": "./internal/agentinstall/plugin",
+      "description": "Develop on MainPath with your CLI: create, import and clone projects, run apps locally, and diagnose logs and pipelines."
+    },
+    {
       "name": "mainpath",
       "source": "./",
-      "description": "Use MainPath projects and development tools from your editor."
+      "description": "List your MainPath projects and read their recorded setup status."
     }
-  ]
+  ],
+  "metadata": {
+    "description": "MainPath development workflows and hosted project tools for Claude Code."
+  }
 }

@@ -5,6 +5,18 @@
   },
   "plugins": [
     {
+      "name": "mainpath-dev",
+      "source": {
+        "source": "local",
+        "path": "./internal/agentinstall/plugin"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_USE"
+      },
+      "category": "Developer Tools"
+    },
+    {
       "name": "mainpath",
       "source": {
         "source": "local",

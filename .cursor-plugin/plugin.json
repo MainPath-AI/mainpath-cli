@@ -1,12 +1,12 @@
 {
   "name": "mainpath",
   "displayName": "MainPath",
-  "version": "1.1.0",
-  "description": "Use MainPath projects and development tools from your editor.",
+  "version": "1.2.0",
+  "description": "List your MainPath projects and read their recorded setup status.",
   "author": {
     "name": "MainPath",
     "url": "https://www.mainpath.ai"
   },
   "homepage": "https://www.mainpath.ai",
-  "skills": "./internal/agentinstall/plugin/skills/"
+  "skills": "./plugins/hosted/skills/"
 }

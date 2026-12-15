@@ -1,5 +1,13 @@
 {
-  "name": "mainpath",
-  "description": "MainPath skills and local MCP for development.",
-  "version": "1.1.0"
+  "name": "mainpath-dev",
+  "description": "Develop on MainPath with your CLI: create, import and clone projects, run apps locally, and diagnose logs and pipelines.",
+  "version": "1.2.0",
+  "homepage": "https://www.mainpath.ai",
+  "author": {
+    "name": "MainPath",
+    "url": "https://www.mainpath.ai"
+  },
+  "skills": "./skills/",
+  "license": "MIT",
+  "icon": "./assets/mainpath-icon.png"
 }

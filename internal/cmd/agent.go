@@ -114,7 +114,10 @@ func runAgentInstall() error {
 	}
 	output.OK("Installed MainPath agent plugin %s.", result.Version)
 	for _, target := range result.Targets {
-		output.Info("%s → %s", target.Name, target.Path)
+		output.Info("%s → %s (%s)", target.Name, target.Path, target.Action)
+		if target.Name == "codex-native-mcp" && target.Action == "manual" {
+			output.Warn("Configure local Codex MCP manually: https://github.com/MainPath-AI/mainpath-cli/blob/main/docs/ai-integrations.md#full-development-tools")
+		}
 	}
 	output.Info("Reload Cursor, Claude Code, or Codex so MCP and skills load.")
 	return nil

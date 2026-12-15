@@ -2,12 +2,16 @@
 
 ## Desktop plugins
 
-Cursor and Grok Build use the repository's `.cursor-plugin/plugin.json`.
-Claude Code can add the repository as a marketplace and install `mainpath@mainpath`
-from it. Codex recognizes the repo marketplace under `.agents/plugins/`. Each
-desktop plugin launches the same local `mp mcp serve` command. Install the CLI and
-run `mp login` first. If the editor does not inherit the shell PATH, run
-`mp agent install` to configure the absolute path for that editor.
+The Claude Code and Codex repository marketplaces offer `mainpath-dev@mainpath`
+for the CLI-backed development workflow and `mainpath@mainpath` for hosted
+project lookup. Cursor and Grok Build use the root `.cursor-plugin/plugin.json`.
+The hosted plugin bundles the project lookup skill from `plugins/hosted/skills/`.
+
+The development plugin bundles the same skills as the CLI installer. Sign in
+and run `mp agent install` (Windows: `mainpath agent install`) to register the
+local MCP. The installer records the absolute executable path. The local
+workflow includes project creation, import, clone, local startup, logs, and
+pipeline diagnosis.
 
 Cursor's public Marketplace requires a submission based on a public repository.
 Confirm the publication license before sharing the repository. The CLI's release

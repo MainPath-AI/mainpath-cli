@@ -16,7 +16,7 @@ If any of these fail, stop and say what is missing. Use the `setup-and-login` sk
 - MainPath account
 - `mp` CLI installed
 - Signed in (`mp whoami` or MCP `platform_whoami`)
-- MCP server `mainpath` connected
+- MainPath CLI MCP connected (`mainpath-local` or `mainpath`)
 
 ## Allowed stacks
 

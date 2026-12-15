@@ -1,32 +1,89 @@
 # MainPath in AI tools
 
-Install the MainPath CLI, put `mp` on your PATH, then run `mp login`.
+## Full development tools
 
-| Tool | Connect the local CLI |
+Install the [latest MainPath CLI release](../README.md#installation) and the
+`mainpath-dev` marketplace plugin for Claude Code or Codex. The local MCP
+uses your CLI session and account permissions.
+
+- Find projects, inspect setup, and clone repositories.
+- Create a project or import an existing local folder.
+- Run apps locally using the project workspace.
+- Inspect application logs and check the pipeline for a particular commit.
+- Use the existing Git and pipeline workflow for deployments.
+
+| Client | Install the development plugin |
 |---|---|
-| Cursor / Grok Build | Use the MainPath plugin in this repository or run `mp agent install` to configure the local server. |
-| Claude Code | Install `mainpath@mainpath` from the repository marketplace, or run `claude mcp add --scope user mainpath -- mp mcp serve`. |
-| Codex | Use the MainPath repository marketplace, or run `codex mcp add mainpath -- mp mcp serve`. |
-| GitHub Copilot in VS Code | Add the stdio config below to your MCP settings. |
-| Gemini CLI | Install this repository as an extension. Its manifest launches the local MainPath MCP. |
-| OpenCode | Use a local MCP entry with the command array `["mp", "mcp", "serve"]`. |
+| Codex | Run `codex plugin marketplace add MainPath-AI/mainpath-cli`, then `codex plugin add mainpath-dev@mainpath`. |
+| Claude Code | Run `claude plugin marketplace add MainPath-AI/mainpath-cli`, then `claude plugin install mainpath-dev@mainpath --scope user`. |
 
-```json
-{
-  "servers": {
-    "mainpath": {
-      "type": "stdio",
-      "command": "mp",
-      "args": ["mcp", "serve"]
-    }
-  }
-}
+Sign in and register the local MCP. Restart the client after setup.
+
+```bash
+mp login
+mp agent install
 ```
 
-In the connected tool, ask “Which MainPath projects can I see?” The MCP uses the
-permissions of the account signed in through the CLI.
+```powershell
+mainpath login
+mainpath agent install
+```
 
-Claude and ChatGPT in the browser use a hosted MainPath MCP with organization
-authorization. Their directory entries link to that hosted service.
+The installer records the absolute executable path. In Codex it registers
+`mainpath-local` through the native `codex mcp` command for new installations.
+The setup and login skill can guide you through this step inside the agent.
 
-See [Plugin submissions](plugin-submissions.md) for directory packages and review steps.
+### Manual local setup
+
+If automatic registration needs attention, register the local server with
+your client's native command. Keep the arguments `mcp serve`.
+
+```bash
+codex mcp add mainpath-local -- "$(command -v mp)" mcp serve
+claude mcp add --scope user mainpath-local -- "$(command -v mp)" mcp serve
+```
+
+```powershell
+$mainpathExe = (Get-Command mainpath -CommandType Application).Source
+codex mcp add mainpath-local -- $mainpathExe mcp serve
+claude mcp add --scope user mainpath-local -- $mainpathExe mcp serve
+```
+
+## Hosted project access
+
+Connect `https://api.mainpath.ai/mcp`, sign in to MainPath, and authorize an
+organization. The hosted MCP has read access to projects and setup status in that
+organization. It works without installing the MainPath CLI.
+
+| Tool | Connect MainPath |
+|---|---|
+| Codex | Run `codex mcp add mainpath --url https://api.mainpath.ai/mcp` and complete the OAuth prompt. If needed, start sign-in with `codex mcp login mainpath`. |
+| Claude Code | Run `claude mcp add --transport http --scope user mainpath https://api.mainpath.ai/mcp` and sign in from `/mcp`. |
+| Cursor | [Add MainPath to Cursor](https://cursor.com/install-mcp?name=mainpath&config=eyJ1cmwiOiJodHRwczovL2FwaS5tYWlucGF0aC5haS9tY3AifQ%3D%3D) and complete the OAuth prompt. |
+| VS Code | [Add MainPath to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522mainpath%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.mainpath.ai%252Fmcp%2522%257D) and complete the OAuth prompt in the editor. |
+| ChatGPT and Claude | If your workspace supports custom MCP connections, add the HTTPS URL in its connector settings and sign in. |
+
+Other clients can use the URL if they support Streamable HTTP and OAuth.
+
+Try “Which MainPath projects can I see?” or “What is the setup status of my
+MainPath project?”
+
+### Install from the repository marketplace
+
+Install the hosted MCP and its project skill together.
+
+```bash
+codex plugin marketplace add MainPath-AI/mainpath-cli
+codex plugin add mainpath@mainpath
+```
+
+```bash
+claude plugin marketplace add MainPath-AI/mainpath-cli
+claude plugin install mainpath@mainpath --scope user
+```
+
+The repository also includes a Cursor marketplace manifest and a Gemini CLI
+extension for the same hosted service.
+
+See [Plugin submissions](plugin-submissions.md) for directory packages and
+review steps.

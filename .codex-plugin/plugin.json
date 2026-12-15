@@ -1,23 +1,23 @@
 {
   "name": "mainpath",
-  "version": "1.1.0",
-  "description": "Use MainPath projects and development tools from your editor.",
+  "version": "1.2.0",
+  "description": "List your MainPath projects and read their recorded setup status.",
   "author": {
     "name": "MainPath",
     "url": "https://www.mainpath.ai"
   },
   "homepage": "https://www.mainpath.ai",
-  "skills": "./internal/agentinstall/plugin/skills/",
+  "skills": "./plugins/hosted/skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "MainPath",
     "shortDescription": "MainPath projects in Codex",
-    "longDescription": "Use the locally installed MainPath CLI to inspect and manage projects you can access.",
+    "longDescription": "Connect a MainPath organization to list your projects and check whether setup has completed.",
     "developerName": "MainPath",
     "category": "Developer Tools",
     "capabilities": [
       "Read projects",
-      "Manage projects and deployments"
+      "Read setup status"
     ],
     "composerIcon": "./assets/mainpath-icon.png",
     "logo": "./assets/mainpath-icon.png"

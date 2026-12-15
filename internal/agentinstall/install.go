@@ -117,6 +117,7 @@ func Install() (*Result, error) {
 		}, Target{
 			Name: "codex-mcp", Path: codexMCP, Kind: "mcp", Action: "merged",
 		})
+		result.Targets = append(result.Targets, codexNativeMCP(home, exe, true))
 	}
 
 	if shouldInstallOpenCode(home) {
@@ -159,6 +160,7 @@ func Status() (*Result, error) {
 		result.Targets = append(result.Targets, statusTarget("codex-plugin", filepath.Join(home, ".codex", "plugins", pluginName), "plugin"))
 		result.Targets = append(result.Targets, statusTarget("codex-skills", filepath.Join(home, ".codex", "skills"), "skills"))
 		result.Targets = append(result.Targets, statusTarget("codex-mcp", filepath.Join(home, ".codex", "mcp.json"), "mcp"))
+		result.Targets = append(result.Targets, codexNativeMCP(home, exe, false))
 	}
 	return result, nil
 }
@@ -381,7 +383,7 @@ func shouldInstallClaude(home string) bool {
 }
 
 func shouldInstallCodex(home string) bool {
-	if commandExists("codex") {
+	if codexExecutable(home) != "" {
 		return true
 	}
 	return dirExists(filepath.Join(home, ".codex"))
