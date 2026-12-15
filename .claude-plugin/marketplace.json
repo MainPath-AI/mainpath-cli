@@ -12,7 +12,7 @@
     {
       "name": "mainpath",
       "source": "./",
-      "description": "List your MainPath projects and read their recorded setup status."
+      "description": "Find MainPath projects, inspect pipelines, and create projects or start supported deployments with permission."
     }
   ],
   "metadata": {

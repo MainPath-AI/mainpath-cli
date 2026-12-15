@@ -1,7 +1,7 @@
 {
   "name": "mainpath",
-  "version": "1.2.0",
-  "description": "List your MainPath projects and read their recorded setup status.",
+  "version": "1.3.0",
+  "description": "Find MainPath projects, inspect pipelines, and create projects or start supported deployments with permission.",
   "author": {
     "name": "MainPath",
     "url": "https://www.mainpath.ai"
@@ -12,12 +12,15 @@
   "interface": {
     "displayName": "MainPath",
     "shortDescription": "MainPath projects in Codex",
-    "longDescription": "Connect a MainPath organization to list your projects and check whether setup has completed.",
+    "longDescription": "Connect a MainPath organization to find projects and check setup and CI. Organization administrators can also grant permission to create projects and start supported deployments.",
     "developerName": "MainPath",
     "category": "Developer Tools",
     "capabilities": [
       "Read projects",
-      "Read setup status"
+      "Read setup status",
+      "Read pipelines",
+      "Create projects",
+      "Start deployments"
     ],
     "composerIcon": "./assets/mainpath-icon.png",
     "logo": "./assets/mainpath-icon.png"

@@ -4,8 +4,8 @@
 
 The Claude Code and Codex repository marketplaces offer `mainpath-dev@mainpath`
 for the CLI-backed development workflow and `mainpath@mainpath` for hosted
-project lookup. Cursor and Grok Build use the root `.cursor-plugin/plugin.json`.
-The hosted plugin bundles the project lookup skill from `plugins/hosted/skills/`.
+project and deployment access. Cursor and Grok Build use the root `.cursor-plugin/plugin.json`.
+The hosted plugin bundles the project and deployment skill from `plugins/hosted/skills/`.
 
 The development plugin bundles the same skills as the CLI installer. Sign in
 and run `mp agent install` (Windows: `mainpath agent install`) to register the
@@ -27,8 +27,9 @@ local executable, OAuth secrets or customer data. After updating its version,
 run the **Publish MainPath to the MCP Registry** GitHub Actions workflow on
 `main`. It authenticates to the Registry with GitHub Actions OIDC.
 
-Use the VS Code install URL while the listing is under review. It opens the
-remote MCP configuration for inspection, installation and sign-in:
+The [public registry listing](https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.MainPath-AI%2Fmainpath)
+and the VS Code install link use the same endpoint. The VS Code link opens the
+configuration for inspection, installation and sign-in.
 
 [Open MainPath in VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522mainpath%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.mainpath.ai%252Fmcp%2522%257D)
 
@@ -47,8 +48,10 @@ review organization. Use the existing MainPath icon in `assets/mainpath-icon.png
 > List the MainPath projects you can access and check whether setup for a project
 > has completed.
 
-The connector gives read access to projects in the authorized organization.
-Use the project list and setup status as the examples. Provide the public
+Project and pipeline lookup use the authorized organization. Organization
+administrators can separately allow creating projects or starting supported
+GitLab deployments. Use a disposable project and the dev environment when
+demonstrating the write tools. Provide the public
 privacy and support links, and follow the portal's instructions for reviewer
 access. Copy the live listing link into the dashboard only after publication.
 
@@ -71,14 +74,17 @@ python3 plugins/hosted/build_openai_submission.py \
   out/mainpath-openai.zip
 ```
 
-The optional `--draft` flag allows an initial upload before the demo recording is
-ready. A recording and reviewer credentials are required for review.
+The optional `--draft` flag allows an initial upload before the review
+organization and walkthrough are ready. Omit the review project when you want
+to complete the test cases in the dashboard. A recording and dedicated reviewer
+credentials are required for review.
 
 Create the output directory first. The ZIP uses OpenAI's supported Codex
-manifest layout. It declares the protected remote MCP transport and MainPath's OAuth endpoints with dynamic client registration and
-`projects:read` scope. It includes a read-only skill, the icon, five positive
-review cases and three negative ones. The ZIP can be generated without any
-account secrets. Configure reviewer access using the submission portal.
+manifest layout. It declares the protected remote MCP transport and MainPath's
+OAuth endpoints with dynamic client registration. The consent screen presents
+`projects:create` and `deployments:start` as additional permissions alongside
+`projects:read`. The ZIP includes the project and deployment skill, the icon,
+and review cases. Configure reviewer access in the submission portal.
 
 Upload the ZIP with a verified developer identity, add the domain-verification
 challenge exactly as shown in the portal, and complete the OAuth and tool scan.

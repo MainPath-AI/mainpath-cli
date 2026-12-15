@@ -52,8 +52,21 @@ claude mcp add --scope user mainpath-local -- $mainpathExe mcp serve
 ## Hosted project access
 
 Connect `https://api.mainpath.ai/mcp`, sign in to MainPath, and authorize an
-organization. The hosted MCP has read access to projects and setup status in that
-organization. It works without installing the MainPath CLI.
+organization. You can list accessible projects, check their recorded setup and
+see their repository pipelines without installing the MainPath CLI.
+
+Organization administrators can grant **Create projects** and **Start
+deployments** separately. Reconnect if you already authorized read access and
+want to enable a write tool. In Codex you can request the additional permissions
+with `codex mcp login mainpath --scopes projects:read,projects:create,deployments:start`.
+
+- Project creation supports empty projects and the Astro, Hugo, and Next.js
+  starters, subject to your MainPath plan.
+- Deployment starts a waiting MainPath deployment job for the exact current
+  `main` commit in a MainPath GitLab repository. Choose the dev or prod
+  environment and confirm the commit before running it.
+
+Manage or revoke access in the [MainPath connection settings](https://app.mainpath.ai/connect).
 
 | Tool | Connect MainPath |
 |---|---|
@@ -63,7 +76,7 @@ organization. It works without installing the MainPath CLI.
 | VS Code | [Add MainPath to VS Code](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522mainpath%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fapi.mainpath.ai%252Fmcp%2522%257D) and complete the OAuth prompt in the editor. |
 | ChatGPT and Claude | If your workspace supports custom MCP connections, add the HTTPS URL in its connector settings and sign in. |
 
-Other clients can use the URL if they support Streamable HTTP and OAuth.
+Other clients can use the URL if they support Streamable HTTP and OAuth. An editor-independent installer is also available with `npx add-mcp https://api.mainpath.ai/mcp`.
 
 Try “Which MainPath projects can I see?” or “What is the setup status of my
 MainPath project?”

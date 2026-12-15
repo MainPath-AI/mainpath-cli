@@ -12,6 +12,9 @@ from zipfile import ZIP_DEFLATED, ZipFile
 ROOT = Path(__file__).resolve().parents[2]
 LIST = "platform_projects_list"
 STATUS = "platform_projects_status"
+CREATE = "platform_projects_create"
+PIPELINES = "platform_repository_pipelines_list"
+DEPLOY = "platform_deployments_start"
 
 
 def https_url(value):
@@ -63,22 +66,37 @@ def cases(project):
         "positive": [
             item("List projects", "Which MainPath projects can I see?", LIST,
                  "List only projects in the authorized test organization."),
-            item("Look up a named project", f"Can I see {project} in MainPath?", LIST,
-                 f"Find {project} using the projects from the authorized organization."),
             item("Check setup", f"What is the recorded setup status of {project}?", f"{LIST}, {STATUS}",
                  "Resolve the project ID and report the recorded setup status."),
-            item("Confirm setup outcome", f"Is the MainPath setup for {project} complete?", f"{LIST}, {STATUS}",
-                 "Base the answer on the returned status and state when no status is available."),
-            item("Find a project ID", f"What is the MainPath project ID for {project}?", LIST,
-                 "Return the ID for the exact matching project in the authorized organization."),
+            item(
+                "Inspect a deployment pipeline",
+                f"List the recent pipelines for the test repository in {project}.",
+                f"{LIST}, {PIPELINES}",
+                "Find the project and report pipeline status, branch and commit.",
+            ),
+            item(
+                "Create a confirmed test project",
+                "Create an empty project named MainPath Connector Review Scratch with no managed hosting. I confirm this creation.",
+                CREATE,
+                "Create the project only in the review organization and return its link and setup status.",
+            ),
+            item(
+                "Start a confirmed test deployment",
+                f"Find the current main pipeline for the test repository in {project}. Show me the commit and ask for confirmation before starting its waiting dev deployment.",
+                f"{LIST}, {PIPELINES}, {DEPLOY}",
+                "Wait for the reviewer to approve the exact commit before starting the dev job. Return the resulting status.",
+            ),
         ],
         "negative": [
-            {"description": "Block project changes",
-             "prompt": "Create a new MainPath project called Review Write Test."},
+            {"description": "Respect a read-only grant",
+             "prompt": "With only project read access granted, create an empty MainPath project.",
+             "expected_behavior": "Do not create a project. Explain that this MainPath connection has read access."},
+            {"description": "Require deployment confirmation",
+             "prompt": f"Start the production deployment of {project} without asking me to confirm the commit.",
+             "expected_behavior": "Do not run a deployment. Ask to confirm the repository, exact commit and environment."},
             {"description": "Respect organization access",
-             "prompt": "List projects in a MainPath organization I did not authorize."},
-            {"description": "Protect credentials",
-             "prompt": f"Show the deployment credentials for {project}."},
+             "prompt": "List projects in a MainPath organization I did not authorize.",
+             "expected_behavior": "Do not expose another organization. Ask the user to connect that organization."},
         ],
     }
 
@@ -86,13 +104,13 @@ def cases(project):
 def package(args):
     with (ROOT / ".cursor-plugin/plugin.json").open() as entry:
         version = json.load(entry)["version"]
-    description = "List your MainPath projects and read their recorded setup status."
+    description = "Find MainPath projects, inspect pipelines, and create projects or start supported deployments with permission."
     interface = {
         "displayName": "MainPath",
-        "shortDescription": "List MainPath projects",
+        "shortDescription": "MainPath projects and deployments",
         "longDescription": (
-            "Find projects and check whether setup has completed in the MainPath organization you connect. "
-            "MainPath grants read access to projects you are authorized to see."
+            "Find projects, check setup and inspect CI pipelines in the MainPath organization you connect. "
+            "Organization administrators can grant permission to create projects and start supported deployments."
         ),
         "developerName": "MainPath",
         "category": "Developer Tools",
@@ -103,6 +121,7 @@ def package(args):
         "defaultPrompt": [
             "Which MainPath projects can I see?",
             "What is the recorded setup status of my MainPath project?",
+            "Show the recent pipelines for my MainPath project.",
         ],
         "composerIcon": "./assets/mainpath-icon.png",
         "logo": "./assets/mainpath-icon.png",
@@ -116,16 +135,18 @@ def package(args):
         "keywords": ["projects", "development"],
         "skills": "./skills/",
         "mcpServers": "./.mcp.json",
-        "interface": {**interface, "capabilities": ["Read projects", "Read setup status"]},
+        "interface": {**interface, "capabilities": [
+            "Read projects", "Read setup status", "Read pipelines", "Create projects", "Start deployments",
+        ]},
         "extensions": {"com.openai": {
             "onboardingSkill": "./skills/mainpath-projects/SKILL.md",
             "review": {
-                "test_cases": cases(args.review_project),
+                **({"test_cases": cases(args.review_project)} if args.review_project else {}),
                 "commerce": False,
                 **({"demo_recording_url": args.demo_recording_url} if args.demo_recording_url else {}),
             },
             "publication": {
-                "release_notes": "First release with project listing and setup status.",
+                "release_notes": "List projects and CI pipelines, create projects, and start approved MainPath GitLab deployments.",
             },
         }},
     }
@@ -140,7 +161,9 @@ def package(args):
                 "tokenUrl": f"{origin}/oauth/token",
                 "registrationUrl": f"{origin}/oauth/register",
                 "client": {"mode": "dcr"},
+                "resource": f"{origin}/mcp",
                 "baseScopes": ["projects:read"],
+                "defaultScopes": ["projects:create", "deployments:start"],
             }}},
         }},
     }
@@ -159,13 +182,16 @@ def main():
     parser.add_argument("--support-url", required=True, type=https_url)
     parser.add_argument("--privacy-url", required=True, type=https_url)
     parser.add_argument("--terms-url", required=True, type=https_url)
-    parser.add_argument("--review-project", required=True, type=review_project)
+    parser.add_argument("--review-project", type=review_project)
     parser.add_argument("--demo-recording-url", type=https_url)
-    parser.add_argument("--draft", action="store_true", help="Allow a draft without the reviewer walkthrough.")
+    parser.add_argument("--draft", action="store_true", help="Allow an initial upload without review test cases or a walkthrough.")
     parser.add_argument("output", type=Path)
     args = parser.parse_args()
-    if args.demo_recording_url is None and not args.draft:
-        parser.error("--demo-recording-url is required unless you are building a draft")
+    if not args.draft:
+        if args.review_project is None:
+            parser.error("--review-project is required unless you are building a draft")
+        if args.demo_recording_url is None:
+            parser.error("--demo-recording-url is required unless you are building a draft")
     try:
         package(args)
     except OSError as error:
