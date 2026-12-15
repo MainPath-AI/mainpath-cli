@@ -19,7 +19,7 @@ On Windows PowerShell the command is `mainpath`, because `mp` is already an alia
 mainpath run-local
 ```
 
-`ap run-local` is the same command on every platform. Use the repo's `.tool-versions` via `asdf`.
+On Windows, run `mainpath run-local`. On macOS and Linux, run `mp run-local`. Use the repo's `.tool-versions` via `asdf`.
 
 Do not pass `--ready-token`. `mp init` stores the login on this computer and it stays there. A later `mp run-local` uses that login and does not need a new token.
 

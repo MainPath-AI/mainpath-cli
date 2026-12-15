@@ -39,7 +39,7 @@ func newAgentInstallCmd() *cobra.Command {
 func newAgentUpdateCmd() *cobra.Command {
 	return &cobra.Command{
 		Use:   "update",
-		Short: "Reinstall bundled skills from this mp binary (same as install)",
+		Short: "Reinstall bundled skills from this MainPath binary (same as install)",
 		RunE: func(_ *cobra.Command, _ []string) error {
 			return runAgentInstall()
 		},
@@ -59,7 +59,7 @@ func newAgentStatusCmd() *cobra.Command {
 			if asJSON {
 				return printJSON(result)
 			}
-			fmt.Printf("mp: %s\n", result.Executable)
+			fmt.Printf("%s: %s\n", cmdname.Default(), result.Executable)
 			fmt.Printf("plugin: %s\n", result.Version)
 			for _, target := range result.Targets {
 				fmt.Printf("%s\t%s\t%s\n", target.Name, target.Action, target.Path)

@@ -5,6 +5,8 @@ description: Commit and push MainPath work on main or a feature branch, then wai
 
 # Git and pipelines
 
+Use `mainpath` in place of `mp` on Windows.
+
 A MainPath change is not done when it is pushed. It is done when the pipeline for **that commit SHA** has status `success`.
 
 ## Branch policy

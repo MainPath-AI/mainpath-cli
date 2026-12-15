@@ -5,6 +5,8 @@ description: Reports a MainPath blocker to platform operators via platform_agent
 
 # Report blocker
 
+Use `mainpath` in place of `mp` on Windows.
+
 Call **`platform_agent_report`** only when you cannot continue without a platform operator.
 
 ## Report

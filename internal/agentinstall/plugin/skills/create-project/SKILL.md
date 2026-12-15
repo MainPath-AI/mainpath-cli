@@ -5,6 +5,8 @@ description: Creates a new MainPath project through MCP (demo JSON, create, watc
 
 # Create project
 
+Use `mainpath` in place of `mp` on Windows.
+
 Create a **new** MainPath project in the signed-in user's organization. For an existing folder, use `import-existing-project` instead.
 
 ## Prerequisites

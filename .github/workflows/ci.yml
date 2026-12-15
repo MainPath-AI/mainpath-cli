@@ -16,6 +16,41 @@ jobs:
     with:
       stack: go
       go_command: ./cmd/ap
+  windows-agent-install:
+    if: github.ref_type != 'tag'
+    runs-on: windows-latest
+    env:
+      AP_CLI_DISABLE_AUTO_UPDATE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Test Windows CLI and local agent installation
+        shell: pwsh
+        run: |
+          go test ./internal/agentinstall ./internal/cmdname
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $binDirectory = Join-Path $env:RUNNER_TEMP 'MainPath CLI Test'
+          New-Item -ItemType Directory -Path $binDirectory | Out-Null
+          $canonical = Join-Path $binDirectory 'mainpath.exe'
+          $compatibility = Join-Path $binDirectory 'ap.exe'
+          go build -o $canonical ./cmd/ap
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Copy-Item $canonical $compatibility
+
+          & $canonical --version
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          & $compatibility agent install
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+          $configPath = Join-Path $env:USERPROFILE '.cursor/mcp.json'
+          $server = (Get-Content $configPath -Raw | ConvertFrom-Json).mcpServers.mainpath
+          if ($server.command -ne $canonical -or ($server.args -join ' ') -ne 'mcp serve') {
+            throw "Local MCP configuration did not select the canonical Windows executable."
+          }
+
   release:
     if: github.event_name == 'push' && github.ref_type == 'tag'
     permissions:

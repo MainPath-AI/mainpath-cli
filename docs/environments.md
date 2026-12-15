@@ -4,9 +4,11 @@ Packages werden nicht als Dienst deployed.
 
 ## Lokal
 
+Unter Windows heißen die Befehle `mainpath doctor` und `mainpath bootstrap`.
+
 ```bash
-ap doctor
-ap bootstrap
+mp doctor
+mp bootstrap
 ```
 
 `mp run-local` startet den eingerichteten Entwicklungsablauf. Die CLI unterstützt `.mainpath/run-local.json` sowie den bisherigen Pfad `.application-platform/run-local.json`. Siehe [ap-run-local.md](./ap-run-local.md).

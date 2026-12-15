@@ -5,6 +5,8 @@ description: Imports an existing local codebase into a new MainPath project via 
 
 # Import existing project
 
+Use `mainpath` in place of `mp` on Windows.
+
 Bring a folder that already exists on disk onto MainPath. This is not a git remote add.
 
 ## Prerequisites

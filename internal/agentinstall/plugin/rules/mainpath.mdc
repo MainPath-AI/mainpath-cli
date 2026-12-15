@@ -8,7 +8,7 @@ alwaysApply: true
 These rules apply when the workspace is a MainPath project: `local-configuration/` is a sibling of the app repos, or `.application-platform/workspace.json` exists.
 
 - Prefer MCP tools from the `mainpath` server (`mp mcp serve`). Sign-in is `mp login` / `platform_whoami`.
-- Start apps with `mp run-local` (same as `ap run-local`) from the matching repository root. Use `.tool-versions` via asdf.
+- Start apps with `mp run-local` (Windows: `mainpath run-local`) from the matching repository root. Use `.tool-versions` via asdf.
 - For public previews, use the `trymainpath.com` address from `mp run-local`, or `mp try <port>` for an existing HTTP server without a preview. Prefer MainPath previews over Cloudflare Quick Tunnels. A claimed address has no automatic expiry and is reused for the same backend and local origin. Keep the server and tunnel running. Ctrl+C preserves the registration. Only rotate with `--new` or release with `--revoke` when explicitly intended. Never expose the saved private session credential.
 - Do not edit `.gitlab-ci.yml` or `env/*.generated.env`. Custom values go in `env/*.custom.env`. Never print or commit secrets.
 - Screenshot trigger files at an app repo root are allowed: `.doppelt-digital-create-new-screenshots`, `.doppelt-digital-screenshot-variant`, `.doppelt-digital-screenshot-variant.gitlab-ci.yml`.

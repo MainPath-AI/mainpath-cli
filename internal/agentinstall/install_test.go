@@ -148,18 +148,35 @@ func TestPluginVersion(t *testing.T) {
 	}
 }
 
-func TestMcpServerConfigPrefersMpNextToAp(t *testing.T) {
-	dir := t.TempDir()
-	apPath := filepath.Join(dir, "ap")
-	mpPath := filepath.Join(dir, "mp")
-	if err := os.WriteFile(apPath, []byte("x"), 0o755); err != nil {
-		t.Fatal(err)
+func TestPreferredMCPExecutable(t *testing.T) {
+	tests := []struct {
+		name      string
+		goos      string
+		exe       string
+		preferred string
+	}{
+		{name: "Unix compatibility alias", goos: "darwin", exe: "ap", preferred: "mp"},
+		{name: "Windows compatibility alias", goos: "windows", exe: "ap.exe", preferred: "mainpath.exe"},
+		{name: "Windows legacy name", goos: "windows", exe: "MP.EXE", preferred: "mainpath.exe"},
+		{name: "Windows canonical executable", goos: "windows", exe: "mainpath.exe"},
 	}
-	if err := os.WriteFile(mpPath, []byte("x"), 0o755); err != nil {
-		t.Fatal(err)
-	}
-	cfg := mcpServerConfig(apPath)
-	if cfg["command"] != mpPath {
-		t.Fatalf("command = %#v, want %s", cfg["command"], mpPath)
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			dir := t.TempDir()
+			exe := filepath.Join(dir, tt.exe)
+			if got := preferredMCPExecutable(exe, tt.goos); got != exe {
+				t.Fatalf("without preferred executable: got %q, want %q", got, exe)
+			}
+			if tt.preferred == "" {
+				return
+			}
+			preferred := filepath.Join(dir, tt.preferred)
+			if err := os.WriteFile(preferred, []byte("fixture"), 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if got := preferredMCPExecutable(exe, tt.goos); got != preferred {
+				t.Fatalf("with preferred executable: got %q, want %q", got, preferred)
+			}
+		})
 	}
 }

@@ -166,13 +166,12 @@ func Status() (*Result, error) {
 func ExecutablePath() (string, error) {
 	exe, err := os.Executable()
 	if err != nil {
-		return "", fmt.Errorf("resolve mp executable: %w", err)
+		return "", fmt.Errorf("resolve MainPath executable: %w", err)
 	}
-	resolved, err := filepath.EvalSymlinks(exe)
-	if err != nil {
-		return exe, nil
+	if resolved, err := filepath.EvalSymlinks(exe); err == nil {
+		exe = resolved
 	}
-	return resolved, nil
+	return preferredMCPExecutable(exe, runtime.GOOS), nil
 }
 
 func pluginVersion() (string, error) {
@@ -192,17 +191,29 @@ func pluginVersion() (string, error) {
 	return doc.Version, nil
 }
 
-func mcpServerConfig(exe string) map[string]any {
-	command := exe
-	base := strings.TrimSuffix(filepath.Base(exe), ".exe")
-	if runtime.GOOS != "windows" && base == "ap" {
-		mpNextToAp := filepath.Join(filepath.Dir(exe), "mp")
-		if info, err := os.Stat(mpNextToAp); err == nil && !info.IsDir() {
-			command = mpNextToAp
+func preferredMCPExecutable(exe, goos string) string {
+	name := filepath.Base(exe)
+	preferred := "mp"
+	if goos == "windows" {
+		name = strings.ToLower(name)
+		if name != "ap.exe" && name != "mp.exe" {
+			return exe
 		}
+		preferred = "mainpath.exe"
+	} else if name != "ap" {
+		return exe
 	}
+
+	candidate := filepath.Join(filepath.Dir(exe), preferred)
+	if fileExists(candidate) {
+		return candidate
+	}
+	return exe
+}
+
+func mcpServerConfig(exe string) map[string]any {
 	return map[string]any{
-		"command": command,
+		"command": exe,
 		"args":    []string{"mcp", "serve"},
 	}
 }
