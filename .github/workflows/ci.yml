@@ -87,7 +87,7 @@ jobs:
     needs: publish-installers
     strategy:
       matrix:
-        os: [macos-latest, windows-latest]
+        os: [macos-15-intel, windows-latest]
     runs-on: ${{ matrix.os }}
     env:
       AP_CLI_DISABLE_AUTO_UPDATE: '1'
