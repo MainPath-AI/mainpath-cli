@@ -17,21 +17,18 @@ uses your CLI session and account permissions.
 | Codex | Run `codex plugin marketplace add https://github.com/MainPath-AI/mainpath-cli.git`, then `codex plugin add mainpath-dev@mainpath`. |
 | Claude Code | Run `claude plugin marketplace add https://github.com/MainPath-AI/mainpath-cli.git`, then `claude plugin install mainpath-dev@mainpath --scope user`. |
 
-Sign in and register the local MCP. Restart the client after setup.
+Sign in and register the local MCP with the bundled configuration. Use the same
+commands on macOS, Windows, and Linux. Restart the client after setup.
 
 ```bash
-mp login
-mp agent install
-```
-
-```powershell
 mainpath login
 mainpath agent install
 ```
 
-The installer records the absolute executable path. In Codex it registers
-`mainpath-local` through the native `codex mcp` command for new installations.
-The setup and login skill can guide you through this step inside the agent.
+The installer records a stable absolute executable path, including across
+Homebrew upgrades. In Codex it registers `mainpath-local` through the native
+`codex mcp` command for new installations. The setup and login skill can guide
+you through this step inside the agent.
 
 ### Manual local setup
 
@@ -39,8 +36,8 @@ If automatic registration needs attention, register the local server with
 your client's native command. Keep the arguments `mcp serve`.
 
 ```bash
-codex mcp add mainpath-local -- "$(command -v mp)" mcp serve
-claude mcp add --scope user mainpath-local -- "$(command -v mp)" mcp serve
+codex mcp add mainpath-local -- "$(command -v mainpath)" mcp serve
+claude mcp add --scope user mainpath-local -- "$(command -v mainpath)" mcp serve
 ```
 
 ```powershell

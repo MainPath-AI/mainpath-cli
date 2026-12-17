@@ -1,16 +1,17 @@
 .PHONY: build install test clean
 
-BINARY ?= mp
 LDFLAGS ?=
 VERSION_LDFLAGS ?=
 
 build:
-	go build -ldflags "$(LDFLAGS) $(VERSION_LDFLAGS)" -o bin/mp ./cmd/ap
-	ln -sfn mp bin/ap
+	go build -ldflags "$(LDFLAGS) $(VERSION_LDFLAGS)" -o bin/mainpath ./cmd/ap
+	ln -sfn mainpath bin/mp
+	ln -sfn mainpath bin/ap
 
 install:
-	go install ./cmd/ap
-	ln -sfn ap "$$(go env GOPATH)/bin/mp"
+	bin_dir="$$(go env GOBIN)"; : "$${bin_dir:=$$(go env GOPATH)/bin}"; \
+		go build -ldflags "$(LDFLAGS) $(VERSION_LDFLAGS)" -o "$$bin_dir/mainpath" ./cmd/ap && \
+		ln -sfn mainpath "$$bin_dir/mp" && ln -sfn mainpath "$$bin_dir/ap"
 
 test:
 	go test ./...

@@ -18,7 +18,7 @@ func TestNameFromExecutable(t *testing.T) {
 }
 
 func TestRun(t *testing.T) {
-	if got, want := Run("login"), Default()+" login"; got != want {
+	if got, want := Run("login"), "mainpath login"; got != want {
 		t.Fatalf("Run(login) = %q, want %q", got, want)
 	}
 	if got := Run(""); got != Default() {

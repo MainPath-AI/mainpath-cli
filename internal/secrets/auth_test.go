@@ -25,7 +25,7 @@ func TestRefreshOpenbaoSessionUnauthorized(t *testing.T) {
 	if !errors.Is(err, errSessionExpired) {
 		t.Fatalf("expected errSessionExpired, got: %v", err)
 	}
-	if err.Error() != "session expired — run: mp secrets login" {
+	if err.Error() != "session expired — run: mainpath secrets login" {
 		t.Fatalf("unexpected error message: %q", err.Error())
 	}
 }

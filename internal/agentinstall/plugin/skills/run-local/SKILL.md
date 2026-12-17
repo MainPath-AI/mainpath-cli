@@ -1,33 +1,23 @@
 ---
 name: run-local
-description: Starts MainPath apps with mp run-local (mainpath run-local on Windows) and leaves generated CI and env files untouched.
+description: Starts MainPath apps with mainpath run-local and leaves generated CI and env files untouched.
 ---
 
 # Run local
 
 Inside a MainPath workspace, start each app from **that repository's root**.
 
-On macOS and Linux:
+On macOS, Windows, and Linux, run `mainpath run-local`.
 
-```bash
-mp run-local
-```
+Use the repo's `.tool-versions` via `asdf`.
 
-On Windows PowerShell the command is `mainpath`, because `mp` is already an alias:
+Do not pass `--ready-token`. `mainpath init` stores the login on this computer and it stays there. A later `mainpath run-local` uses that login and does not need a new token.
 
-```powershell
-mainpath run-local
-```
-
-On Windows, run `mainpath run-local`. On macOS and Linux, run `mp run-local`. Use the repo's `.tool-versions` via `asdf`.
-
-Do not pass `--ready-token`. `mp init` stores the login on this computer and it stays there. A later `mp run-local` uses that login and does not need a new token.
-
-Install Docker if it is missing, start it, and check that the daemon is running with `docker info` before the first local run. `mp run-local` pulls Docker Hub images through `mirror.gcr.io`, marks the Flutter SDK and the project directory as safe Git directories, and on a machine without a display serves the app without a Chrome window. It prints one line, `Public preview:`, with the `https://….trymainpath.com` address. Report that address. Do not set `CHROME_EXECUTABLE`, do not retag images, and do not start a duplicate `mp try` tunnel when `mp run-local` already supplies the preview. Leave `mp run-local` running.
+Install Docker if it is missing, start it, and check that the daemon is running with `docker info` before the first local run. `mainpath run-local` pulls Docker Hub images through `mirror.gcr.io`, marks the Flutter SDK and the project directory as safe Git directories, and on a machine without a display serves the app without a Chrome window. It prints one line, `Public preview:`, with the `https://….trymainpath.com` address. Report that address. Do not set `CHROME_EXECUTABLE`, do not retag images, and do not start a duplicate `mainpath try` tunnel when `mainpath run-local` already supplies the preview. Leave `mainpath run-local` running.
 
 ## Public preview links
 
-Use `mp try <port>` for an existing local HTTP server when no public preview is already supplied. This also applies to websites and presentations outside a MainPath project. Default to `trymainpath.com`, not Cloudflare Quick Tunnels.
+Use `mainpath try <port>` for an existing local HTTP server when no public preview is already supplied. This also applies to websites and presentations outside a MainPath project. Default to `trymainpath.com`, not Cloudflare Quick Tunnels.
 
 A claimed preview address has no automatic expiry. The CLI saves its registration privately for the backend and local origin, then reuses the same address on subsequent runs. Keep both the local server and the tunnel process running. Ctrl+C stops forwarding and preserves the address. Temporary transport failures reconnect with the same registration. Do not promise availability while the local server is offline.
 

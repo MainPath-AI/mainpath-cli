@@ -15,12 +15,12 @@ Call **`platform_agent_report`** only when you cannot continue without a platfor
 - Import/create/watch failed and the error is the answer (do not git-clone around it)
 - Stack is not in the wizard
 - Pipeline failed for a reason you cannot fix in app code (missing runner, bot token, generated job)
-- Missing permission after `mp login` / `platform_whoami` succeeded
+- Missing permission after `mainpath login` / `platform_whoami` succeeded
 
 ## Do not report
 
 - Unit test or lint failures you can fix
-- Forgotten `mp run-local` / wrong repo root
+- Forgotten `mainpath run-local` / wrong repo root
 - Ordinary merge conflicts
 - The user changing their mind
 
@@ -30,6 +30,6 @@ Call **`platform_agent_report`** only when you cannot continue without a platfor
 - `message`: what you tried, the error, no secrets, no full env files
 - Optional: `projectId`, `repositoryName`, `commitSha`, `pipelineUrl`, `category` (`generated-file` | `unsupported-stack` | `pipeline-infra` | `permissions` | `other`)
 
-CLI: `mp agent report --subject "…" --message "…"`.
+CLI: `mainpath agent report --subject "…" --message "…"`.
 
 Rate limits apply. Do not retry in a loop.

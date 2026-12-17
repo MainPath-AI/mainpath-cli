@@ -3,17 +3,12 @@ package cmdname
 import (
 	"os"
 	"path/filepath"
-	"runtime"
 	"strings"
 )
 
-// Default is the command users should type. PowerShell already binds mp to
-// Move-ItemProperty, so Windows uses mainpath. macOS and Linux keep mp.
+// Default is the canonical command on every platform.
 func Default() string {
-	if runtime.GOOS == "windows" {
-		return "mainpath"
-	}
-	return "mp"
+	return "mainpath"
 }
 
 // NameFromExecutable maps an executable path to the command name in help text.
@@ -37,8 +32,7 @@ func Current() string {
 	return NameFromExecutable(os.Args[0])
 }
 
-// Run formats a command line with the platform command, for example
-// "mainpath login" on Windows and "mp login" elsewhere.
+// Run formats a command line with the canonical executable name.
 func Run(args string) string {
 	args = strings.TrimSpace(args)
 	if args == "" {

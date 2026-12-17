@@ -25,9 +25,9 @@ Read [supported-stacks.md](../supported-stacks.md). Refuse unsupported stacks.
 4. Call **`platform_projects_create`** with that payload.
 5. Call **`platform_watch`** with `subject: "project"` and the returned project id. Do not skip this.
 6. Call **`platform_projects_clone`** with the project slug or id.
-7. Tell the user to open the cloned **project folder** (parent of the sibling repos), then start apps with `mp run-local`.
+7. Tell the user to open the cloned **project folder** (parent of the sibling repos), then start apps with `mainpath run-local`.
 
-CLI equivalents: `mp platform projects demo-json`, `create --from-json --watch`, `clone`.
+CLI equivalents: `mainpath platform projects demo-json`, `create --from-json --watch`, `clone`.
 
 ## Never
 

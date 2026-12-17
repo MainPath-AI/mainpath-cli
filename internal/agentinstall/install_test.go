@@ -155,7 +155,9 @@ func TestPreferredMCPExecutable(t *testing.T) {
 		exe       string
 		preferred string
 	}{
-		{name: "Unix compatibility alias", goos: "darwin", exe: "ap", preferred: "mp"},
+		{name: "Unix compatibility alias", goos: "darwin", exe: "ap", preferred: "mainpath"},
+		{name: "Unix older installation", goos: "darwin", exe: "ap", preferred: "mp"},
+		{name: "Unix former command", goos: "darwin", exe: "mp", preferred: "mainpath"},
 		{name: "Windows compatibility alias", goos: "windows", exe: "ap.exe", preferred: "mainpath.exe"},
 		{name: "Windows legacy name", goos: "windows", exe: "MP.EXE", preferred: "mainpath.exe"},
 		{name: "Windows canonical executable", goos: "windows", exe: "mainpath.exe"},

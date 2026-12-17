@@ -9,6 +9,8 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+
+	"github.com/MainPath-AI/mainpath-cli/internal/cliinstall"
 )
 
 type Target struct {
@@ -173,6 +175,9 @@ func ExecutablePath() (string, error) {
 	if resolved, err := filepath.EvalSymlinks(exe); err == nil {
 		exe = resolved
 	}
+	if stable := cliinstall.HomebrewExecutable(exe); stable != "" && fileExists(stable) {
+		return stable, nil
+	}
 	return preferredMCPExecutable(exe, runtime.GOOS), nil
 }
 
@@ -195,20 +200,20 @@ func pluginVersion() (string, error) {
 
 func preferredMCPExecutable(exe, goos string) string {
 	name := filepath.Base(exe)
-	preferred := "mp"
+	candidates := []string{"mainpath"}
 	if goos == "windows" {
-		name = strings.ToLower(name)
-		if name != "ap.exe" && name != "mp.exe" {
-			return exe
-		}
-		preferred = "mainpath.exe"
-	} else if name != "ap" {
-		return exe
+		name = strings.TrimSuffix(strings.ToLower(name), ".exe")
+		candidates = []string{"mainpath.exe"}
+	} else if name == "ap" {
+		candidates = append(candidates, "mp")
 	}
-
-	candidate := filepath.Join(filepath.Dir(exe), preferred)
-	if fileExists(candidate) {
-		return candidate
+	if name == "ap" || name == "mp" {
+		for _, preferred := range candidates {
+			candidate := filepath.Join(filepath.Dir(exe), preferred)
+			if fileExists(candidate) {
+				return candidate
+			}
+		}
 	}
 	return exe
 }

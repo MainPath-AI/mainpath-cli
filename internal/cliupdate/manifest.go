@@ -10,7 +10,7 @@ import (
 )
 
 const (
-	DefaultManifestURL = "https://www.mainpath.ai/ap-cli-version.json"
+	DefaultManifestURL = "https://github.com/MainPath-AI/mainpath-cli/releases/latest/download/ap-cli-version.json"
 	manifestTimeout    = 30 * time.Second
 )
 

@@ -61,3 +61,59 @@ jobs:
       go_command: ./cmd/ap
       publish_release: true
       cli_update_manifest: true
+
+  publish-installers:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish the standard installers
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for installer in install.sh install.ps1; do
+            if gh release download "$GITHUB_REF_NAME" --pattern "$installer" --dir "$RUNNER_TEMP/existing"; then
+              cmp "$installer" "$RUNNER_TEMP/existing/$installer"
+            else
+              gh release upload "$GITHUB_REF_NAME" "$installer"
+            fi
+          done
+
+  verify-release-installers:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: publish-installers
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      AP_CLI_DISABLE_AUTO_UPDATE: '1'
+      RELEASE_TAG: ${{ github.ref_name }}
+    steps:
+      - name: Install on macOS with the default manifest
+        if: runner.os == 'macOS'
+        shell: bash
+        run: |
+          installer="$RUNNER_TEMP/install.sh"
+          curl -fsSL --retry 4 "https://github.com/$GITHUB_REPOSITORY/releases/download/$RELEASE_TAG/install.sh" -o "$installer"
+          sh "$installer" --dir "$RUNNER_TEMP/MainPath Test" --no-modify-path
+          for executable in mainpath mp ap; do
+            "$RUNNER_TEMP/MainPath Test/$executable" --version | grep -F "${RELEASE_TAG#v}"
+          done
+          python3 -c 'import json, os; from pathlib import Path; config=json.loads((Path.home()/".cursor/mcp.json").read_text()); server=config["mcpServers"]["mainpath"]; assert Path(server["command"]).name=="mainpath"; assert server["args"]==["mcp", "serve"]'
+      - name: Install on Windows with the default manifest
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          $installer = Join-Path $env:RUNNER_TEMP 'install.ps1'
+          Invoke-WebRequest "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:RELEASE_TAG/install.ps1" -OutFile $installer
+          $destination = Join-Path $env:RUNNER_TEMP 'MainPath Test'
+          & $installer -InstallDir $destination -NoModifyPath
+          $mainpath = Join-Path $destination 'mainpath.exe'
+          $version = & $mainpath --version
+          if ($LASTEXITCODE -ne 0 -or $version -notlike "*$($env:RELEASE_TAG.Substring(1))*") { throw "Unexpected version: $version" }
+          $server = (Get-Content (Join-Path $env:USERPROFILE '.cursor/mcp.json') -Raw | ConvertFrom-Json).mcpServers.mainpath
+          if ($server.command -ne $mainpath -or ($server.args -join ' ') -ne 'mcp serve') { throw 'Agent did not register the installed CLI' }

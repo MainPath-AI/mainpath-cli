@@ -28,7 +28,7 @@ func NewRootCmd(version, build string) *cobra.Command {
 	root := &cobra.Command{
 		Use:   cmdname.Current(),
 		Short: "MainPath developer CLI",
-		Long:  fmt.Sprintf("Developer tooling for doppelt.digital MainPath projects. The command is %s. ap still runs the same CLI.", cmdname.Default()),
+		Long:  fmt.Sprintf("Developer tooling for doppelt.digital MainPath projects. The canonical command is %s.", cmdname.Default()),
 		PersistentPreRun: func(_ *cobra.Command, _ []string) {
 			bootstrap.ConfigureAsdfPath()
 			auth.SetCommandOverrides(auth.CommandOverrides{

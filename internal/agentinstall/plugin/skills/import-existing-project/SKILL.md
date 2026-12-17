@@ -15,7 +15,7 @@ If any of these fail, stop and say what is missing. Use the `setup-and-login` sk
 
 - MainPath account
 - `mp` CLI installed
-- Signed in (`mp whoami` or MCP `platform_whoami`)
+- Signed in (`mainpath whoami` or MCP `platform_whoami`)
 - MainPath CLI MCP connected (`mainpath-local` or `mainpath`)
 
 ## Allowed stacks
@@ -28,7 +28,7 @@ Read [supported-stacks.md](../supported-stacks.md). If the repo is not a listed 
 2. Call MCP **`platform_projects_import_local`** with at least `path` and `name`. Optional: `slug`, `description`, `workspaceRoot`, `repositories[]`.
 3. Wait for the tool to finish.
 4. Tell the user to open the **cloned workspace** from now on, not only the original folder.
-5. Start apps with `mp run-local`.
+5. Start apps with `mainpath run-local`.
 
 ## Never
 

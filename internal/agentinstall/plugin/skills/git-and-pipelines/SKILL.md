@@ -26,7 +26,7 @@ A MainPath change is not done when it is pushed. It is done when the pipeline fo
 6. Do not edit `.gitlab-ci.yml` to "make CI pass". If the failure is generated CI or platform infra, use `report-blocker`.
 7. An older green pipeline does not count.
 
-CLI equivalent: `mp pipelines wait --project <id-or-slug> --repo <name> --sha <sha>`.
+CLI equivalent: `mainpath pipelines wait --project <id-or-slug> --repo <name> --sha <sha>`.
 
 ## Stores
 

@@ -6,6 +6,7 @@ import (
 	"sync"
 	"time"
 
+	"github.com/MainPath-AI/mainpath-cli/internal/cliinstall"
 	"github.com/MainPath-AI/mainpath-cli/internal/cmdname"
 	"github.com/MainPath-AI/mainpath-cli/internal/output"
 )
@@ -15,7 +16,7 @@ const checkInterval = time.Hour
 var scheduleOnce sync.Once
 
 func MaybeScheduleBackgroundCheck(current CurrentVersion) {
-	if os.Getenv("AP_CLI_DISABLE_AUTO_UPDATE") == "1" {
+	if os.Getenv("AP_CLI_DISABLE_AUTO_UPDATE") == "1" || cliinstall.UsesHomebrew() {
 		return
 	}
 	scheduleOnce.Do(func() {

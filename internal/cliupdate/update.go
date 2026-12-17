@@ -9,6 +9,7 @@ import (
 	"strings"
 	"time"
 
+	"github.com/MainPath-AI/mainpath-cli/internal/cliinstall"
 	"github.com/MainPath-AI/mainpath-cli/internal/cmdname"
 	"github.com/MainPath-AI/mainpath-cli/internal/output"
 )
@@ -29,6 +30,9 @@ func Check(current CurrentVersion, manifestURL string) (*Manifest, bool, error) 
 }
 
 func UpdateNow(current CurrentVersion, manifestURL string) error {
+	if cliinstall.UsesHomebrew() {
+		return fmt.Errorf("this installation is managed by Homebrew. Run: brew upgrade mainpath")
+	}
 	replaced, err := ReplaceIfNewer(current, manifestURL)
 	if err != nil {
 		return err
