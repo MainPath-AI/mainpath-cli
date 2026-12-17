@@ -108,10 +108,9 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $installer = Join-Path $env:RUNNER_TEMP 'install.ps1'
-          Invoke-WebRequest "https://github.com/$env:GITHUB_REPOSITORY/releases/download/$env:RELEASE_TAG/install.ps1" -OutFile $installer
           $destination = Join-Path $env:RUNNER_TEMP 'MainPath Test'
-          & $installer -InstallDir $destination -NoModifyPath
+          $env:AP_INSTALL_DIR = $destination
+          irm "https://raw.githubusercontent.com/$env:GITHUB_REPOSITORY/$env:GITHUB_SHA/install.ps1" | iex
           $mainpath = Join-Path $destination 'mainpath.exe'
           $version = & $mainpath --version
           if ($LASTEXITCODE -ne 0 -or $version -notlike "*$($env:RELEASE_TAG.Substring(1))*") { throw "Unexpected version: $version" }

@@ -72,7 +72,7 @@ case "$os" in
   Darwin) os_key="darwin" ;;
   Linux) os_key="linux" ;;
   MINGW*|MSYS*|CYGWIN*|Windows_NT)
-    fail "on Windows run the PowerShell installer: irm https://github.com/MainPath-AI/mainpath-cli/releases/latest/download/install.ps1 | iex" ;;
+    fail "on Windows run the PowerShell installer: irm https://raw.githubusercontent.com/MainPath-AI/mainpath-cli/main/install.ps1 | iex" ;;
   *) fail "unsupported operating system: $os" ;;
 esac
 

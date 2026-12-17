@@ -23,7 +23,7 @@ Use `brew upgrade mainpath` to update this installation.
 ### Windows with PowerShell
 
 ```powershell
-irm https://github.com/MainPath-AI/mainpath-cli/releases/latest/download/install.ps1 | iex
+irm https://raw.githubusercontent.com/MainPath-AI/mainpath-cli/main/install.ps1 | iex
 mainpath --version
 ```
 

@@ -11,11 +11,11 @@
 
   Run in PowerShell:
 
-    irm https://github.com/MainPath-AI/mainpath-cli/releases/latest/download/install.ps1 | iex
+    irm https://raw.githubusercontent.com/MainPath-AI/mainpath-cli/main/install.ps1 | iex
 
   With options:
 
-    & ([scriptblock]::Create((irm https://github.com/MainPath-AI/mainpath-cli/releases/latest/download/install.ps1))) -InstallDir "C:\Tools\ap" -Version 0.46.0
+    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/MainPath-AI/mainpath-cli/main/install.ps1))) -InstallDir "C:\Tools\ap" -Version 0.46.0
 
 .PARAMETER InstallDir
   Target folder (default: %LOCALAPPDATA%\ap-cli, or $env:AP_INSTALL_DIR).
@@ -64,7 +64,9 @@ if ($requestedVersion -and -not $env:AP_MANIFEST_URL) {
 Write-Host 'Fetching release information...'
 try {
   $response = Invoke-WebRequest -Uri $manifestUrl -UseBasicParsing
-  $manifest = $response.Content | ConvertFrom-Json
+  $manifestJson = $response.Content
+  if ($manifestJson -is [byte[]]) { $manifestJson = [Text.Encoding]::UTF8.GetString($manifestJson) }
+  $manifest = $manifestJson | ConvertFrom-Json
 } catch {
   Fail "could not download $manifestUrl ($($_.Exception.Message))"
 }
