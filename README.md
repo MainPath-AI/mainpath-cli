@@ -12,13 +12,17 @@ See [MainPath in AI tools](docs/ai-integrations.md) for the MCP setup.
 ### macOS with Homebrew
 
 ```bash
+brew tap --custom-remote mainpath-ai/tap https://github.com/MainPath-AI/mainpath-cli.git
 brew install mainpath-ai/tap/mainpath
 mainpath --version
 ```
 
-Homebrew uses the qualified name on a fresh machine. If you have already
-added the tap and trusted the formula, `brew install mainpath` also works.
-Use `brew upgrade mainpath` to update this installation.
+For an existing installation, run the `brew tap --custom-remote` command above,
+then run `brew update` and `brew upgrade mainpath`. Homebrew keeps the installed
+CLI and uses this repository for future updates.
+
+The qualified install command trusts only the MainPath formula. After that,
+`brew install mainpath` and `brew upgrade mainpath` use this tap.
 
 ### Windows with PowerShell
 

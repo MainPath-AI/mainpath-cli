@@ -1,0 +1,102 @@
+name: Publish MainPath Homebrew formula
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'Formula/mainpath.rb'
+      - 'scripts/update_homebrew_formula.py'
+      - '.github/workflows/homebrew.yml'
+  workflow_run:
+    workflows: ['MainPath Package']
+    types: [completed]
+  schedule:
+    - cron: '18 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mainpath-homebrew-formula
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event == 'push' && github.event.workflow_run.conclusion == 'success' && startsWith(github.event.workflow_run.head_branch, 'v'))
+    runs-on: ubuntu-latest
+    outputs:
+      changed: ${{ steps.formula.outputs.changed }}
+      source_sha: ${{ steps.formula.outputs.source_sha }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: formula
+        name: Read the latest MainPath release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo "source_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          python3 scripts/update_homebrew_formula.py
+          if git diff --quiet -- Formula/mainpath.rb; then
+            echo 'changed=false' >> "$GITHUB_OUTPUT"
+          else
+            echo 'changed=true' >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mainpath-formula
+          path: Formula/mainpath.rb
+          retention-days: 7
+
+  verify:
+    needs: prepare
+    if: needs.prepare.outputs.changed == 'true' || github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    runs-on: macos-15-intel
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.source_sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mainpath-formula
+          path: Formula
+      - name: Check both downloads and install the proposed formula
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version=$(awk -F '"' '/^  version / { print $2 }' Formula/mainpath.rb)
+          python3 scripts/update_homebrew_formula.py --tag "v$version" --verify-downloads
+          git add Formula/mainpath.rb
+          if ! git diff --staged --quiet; then
+            git -c user.name='CI' -c user.email='ci@mainpath.ai' commit -m 'Stage candidate formula'
+          fi
+          brew tap --custom-remote mainpath-ai/tap "file://$GITHUB_WORKSPACE"
+          brew trust --formula mainpath-ai/tap/mainpath
+          brew install mainpath
+          brew test mainpath
+          mainpath --version
+          mp --version
+          mainpath agent install
+          python3 -c 'import json; from pathlib import Path; config=json.loads((Path.home()/".cursor/mcp.json").read_text()); server=config["mcpServers"]["mainpath"]; assert server["command"].endswith("/opt/mainpath/bin/mainpath"), server; assert server["args"]==["mcp", "serve"]'
+
+  publish:
+    needs: [prepare, verify]
+    if: needs.prepare.outputs.changed == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.prepare.outputs.source_sha }}
+      - uses: actions/download-artifact@v4
+        with:
+          name: mainpath-formula
+          path: Formula
+      - name: Commit the tested formula
+        run: |
+          git add Formula/mainpath.rb
+          if git diff --staged --quiet; then exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Update MainPath to the latest stable release'
+          git push origin HEAD:main
