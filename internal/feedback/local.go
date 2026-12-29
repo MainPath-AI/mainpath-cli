@@ -16,7 +16,7 @@ import (
 )
 
 const Repository = "gitlab.mainpath.ai:5050/open-source/doppelt-digital-gmbh/mainpath-feedback-tool/packages/docker/feedback-tool"
-const Image = Repository + "@sha256:9206888586b877ecf4d3058722be76333b07effdb70baa8d2820d865176fe5ed"
+const Image = Repository + "@sha256:0eb25982b5292002785b67adf2e20c3941a09cc2645a1ed85b938eefb8f55cf9"
 const prefix = "mainpath-feedback-"
 const instanceLabel = "ai.mainpath.feedback.instance"
 const targetLabel = "ai.mainpath.feedback.target"
