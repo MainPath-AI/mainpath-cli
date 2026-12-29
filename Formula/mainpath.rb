@@ -2,7 +2,7 @@
 class Mainpath < Formula
   desc "Developer CLI for MainPath projects"
   homepage "https://www.mainpath.ai"
-  version "0.46.1"
+  version "0.46.2"
   license "MIT"
 
   livecheck do
@@ -13,13 +13,13 @@ class Mainpath < Formula
   depends_on :macos
 
   on_arm do
-    url "https://github.com/MainPath-AI/mainpath-cli/releases/download/v0.46.1/mp-darwin-arm64"
-    sha256 "a10671a11228dfb8b2ae6c1111c9926e58e6e2fd3f8a00af62135ebcbb7fde2e"
+    url "https://github.com/MainPath-AI/mainpath-cli/releases/download/v0.46.2/mp-darwin-arm64"
+    sha256 "14150062b71d38dee91acbd042d238066eb9ec09cd2e0c82d2dc230879c92c12"
   end
 
   on_intel do
-    url "https://github.com/MainPath-AI/mainpath-cli/releases/download/v0.46.1/mp-darwin-amd64"
-    sha256 "68e4be6d6c7bda4552f934e9d0fc76c2613ad381258d81a8ab6c358bbdad1be3"
+    url "https://github.com/MainPath-AI/mainpath-cli/releases/download/v0.46.2/mp-darwin-amd64"
+    sha256 "2c2a0aaf0bbae745b40782cf81df448428d060de5dea034031f9ec38fa8d293e"
   end
 
   def install
