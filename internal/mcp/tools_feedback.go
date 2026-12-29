@@ -16,6 +16,7 @@ type FeedbackScope struct {
 	Project     string
 	LegacyAgent string
 	Only        bool
+	UserAdmin   bool
 }
 type feedbackListInput struct {
 	Status string `json:"status,omitempty" jsonschema:"open or resolved. Omit for all statuses"`
@@ -32,6 +33,9 @@ type feedbackReplyInput struct {
 	CommentID  string `json:"commentId"`
 	Body       string `json:"body" jsonschema:"Reply to publish on the selected project"`
 	AuthorName string `json:"authorName,omitempty" jsonschema:"Display name to store on this agent reply"`
+}
+type feedbackUserInput struct {
+	Email string `json:"email" jsonschema:"Email of an existing reviewer with access to this project"`
 }
 
 func registerFeedbackTools(server *mcp.Server, scope FeedbackScope) {
@@ -116,6 +120,19 @@ func registerFeedbackTools(server *mcp.Server, scope FeedbackScope) {
 		payload := map[string]any{"action": "reply", "commentId": in.CommentID, "body": in.Body}
 		if in.AuthorName != "" {
 			payload["authorName"] = in.AuthorName
+		}
+		return call(ctx, payload)
+	})
+	if !scope.UserAdmin || scope.LegacyAgent != "" {
+		return
+	}
+	mcp.AddTool(server, &mcp.Tool{Name: "feedback_user_get", Description: "Read a reviewer profile by email within the selected feedback project."}, func(ctx context.Context, _ *mcp.CallToolRequest, in feedbackUserInput) (*mcp.CallToolResult, any, error) {
+		return call(ctx, map[string]any{"action": "get-profile", "email": in.Email})
+	})
+	mcp.AddTool(server, &mcp.Tool{Name: "feedback_user_update", Description: "Update a reviewer profile within the selected feedback project at the operator's request."}, func(ctx context.Context, _ *mcp.CallToolRequest, in feedback.ProfileUpdate) (*mcp.CallToolResult, any, error) {
+		payload, err := in.Request()
+		if err != nil {
+			return toolError(err)
 		}
 		return call(ctx, payload)
 	})

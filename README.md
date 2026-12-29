@@ -131,6 +131,34 @@ MainPath app, prefer the `Public preview:` address already printed by
 `mainpath run-local` and keep that process running. Do not start a duplicate tunnel.
 Public previews expose the forwarded server to anyone with the link.
 
+## Local feedback profiles
+
+Use an instance running a Feedback Tool release that supports profile editing.
+These commands use local Docker access and work independently of `mainpath login`.
+
+```bash
+mainpath feedback users get reviewer@example.com --instance website-a
+mainpath feedback users update reviewer@example.com --instance website-a --name "Reviewer"
+mainpath feedback users update reviewer@example.com --instance website-a --avatar photo.jpg --crop 0,0,600,600
+mainpath feedback users update reviewer@example.com --instance website-a --remove-avatar
+```
+
+Avatar files may be JPEG, PNG or WebP up to 2 MiB. A rectangular image needs a
+square crop in source pixels in `left,top,width,height` order. Add
+`--project <id>` to limit account lookup to reviewers granted access to that project.
+
+To let an MCP client read and update reviewer profiles within a selected project,
+explicitly enable the two profile tools on that local connection.
+
+```bash
+mainpath mcp serve --feedback-only --feedback-instance website-a --feedback-project <id> --feedback-user-admin
+```
+
+`feedback_user_get` reads a profile by email. `feedback_user_update` accepts a
+display name, an avatar encoded as raw Base64 with an optional crop, or an avatar
+removal request. Without the profile flag, only the usual feedback tools are exposed
+in `--feedback-only` mode.
+
 ## Platform API and MCP
 
 Sign in once (from a workspace root, or with explicit context):

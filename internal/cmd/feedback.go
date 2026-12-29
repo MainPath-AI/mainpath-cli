@@ -79,7 +79,7 @@ func newFeedbackCmd() *cobra.Command {
 	users := &cobra.Command{Use: "users", Short: "Manage website accounts"}
 	users.PersistentFlags().StringVar(&instance, "instance", "", "Feedback instance")
 	users.PersistentFlags().StringVar(&project, "project", "", "Project ID for an imported installation with several projects")
-	for _, action := range []string{"list", "add", "reset", "disable", "enable", "grant"} {
+	for _, action := range []string{"list", "get", "add", "reset", "disable", "enable", "grant"} {
 		use := action + " <email>"
 		args := cobra.ExactArgs(1)
 		if action == "list" {
@@ -99,7 +99,10 @@ func newFeedbackCmd() *cobra.Command {
 			} else {
 				request["email"] = args[0]
 			}
-			if (action == "add" || action == "grant") && project != "" {
+			if action == "get" {
+				request["action"] = "get-profile"
+			}
+			if (action == "add" || action == "grant" || action == "get") && project != "" {
 				request["projectId"] = project
 			}
 			if replace {
@@ -125,12 +128,16 @@ func newFeedbackCmd() *cobra.Command {
 			command.Flags().StringVar(&display, "name", "", "Display name")
 			_ = command.MarkFlagRequired("name")
 		}
+		if action == "get" {
+			command.Short = "Read a reviewer profile by email"
+		}
 		if action == "grant" {
 			command.Short = "Grant a reviewer access to a project"
 			command.Flags().BoolVar(&replace, "replace", false, "Replace this reviewer's previous project access in the selected instance")
 		}
 		users.AddCommand(command)
 	}
+	users.AddCommand(newFeedbackUserUpdateCmd(&instance, &project))
 	root.AddCommand(users)
 
 	var agentInstance, agentProject string

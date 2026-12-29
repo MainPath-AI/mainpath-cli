@@ -25,8 +25,11 @@ func newMCPServeCmd(version string) *cobra.Command {
 		Use:   "serve",
 		Short: "Start MainPath MCP server over stdio",
 		RunE: func(_ *cobra.Command, _ []string) error {
-			if scope.Instance == "" && (scope.Only || scope.Project != "" || scope.LegacyAgent != "") {
+			if scope.Instance == "" && (scope.Only || scope.Project != "" || scope.LegacyAgent != "" || scope.UserAdmin) {
 				return fmt.Errorf("Provide --feedback-instance to configure local feedback")
+			}
+			if scope.UserAdmin && scope.LegacyAgent != "" {
+				return fmt.Errorf("--feedback-user-admin cannot be used with --feedback-agent")
 			}
 			if err := mcp.ServeWithFeedback(version, scope); err != nil {
 				output.Die(1, "%v", err)
@@ -39,5 +42,6 @@ func newMCPServeCmd(version string) *cobra.Command {
 	_ = cmd.Flags().MarkHidden("feedback-agent")
 	cmd.Flags().StringVar(&scope.Project, "feedback-project", "", "Project ID for an imported installation")
 	cmd.Flags().BoolVar(&scope.Only, "feedback-only", false, "Expose only local feedback tools")
+	cmd.Flags().BoolVar(&scope.UserAdmin, "feedback-user-admin", false, "Allow reading and updating profiles within the selected feedback project")
 	return cmd
 }
